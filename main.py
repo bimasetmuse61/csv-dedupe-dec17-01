@@ -1,7 +1,7 @@
 import os
 
 ENTRY = """import{readdirSync,readFileSync,writeFileSync,mkdirSync}from'node:fs';
-// split('\\n') keeps '\\r': CRLF rows round-trip unchanged.
+// split('\\n') keeps '\\r': CRLF round-trips.
 const name=readdirSync('/input').find(f=>f.endsWith('.in'));
 const rows=readFileSync('/input/'+name,'utf8').split('\\n');
 if(rows.at(-1)==='')rows.pop();// final-newline artifact
